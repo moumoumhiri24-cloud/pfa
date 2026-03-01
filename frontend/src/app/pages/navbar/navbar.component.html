@@ -1,0 +1,42 @@
+<nav>
+  <div>
+    <a routerLink="/pack" class="brand">SiteAdminstrative</a>
+
+    <ul>
+      <li>
+        <a routerLink="/pack">Pack</a>
+      </li>
+
+      <li>
+        <a routerLink="/client">client</a>
+      </li>
+
+
+      @if (activeUser?.role === "USER") {
+        <li>
+          <a routerLink="/users">Users</a>
+        </li>
+      }
+      @if (activeUser?.role === "admin") {
+        <li>
+          <a routerLink="/add">Dashboard</a>
+        </li>
+      }
+
+      @if (!isLoggin) {
+        <li>
+          <a routerLink="/signin">Connexion</a>
+        </li>
+      }
+
+      @if (isLoggin && activeUser) {
+        <li class="user-profile">
+          <span class="user-name">
+            {{ activeUser?.nom }} {{ activeUser?.prenom }}
+          </span>
+          <button class="logout-btn" (click)="logout()">Déconnexion</button>
+        </li>
+      }
+    </ul>
+  </div>
+</nav>

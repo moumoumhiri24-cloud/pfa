@@ -1,0 +1,102 @@
+@if (packForm) {
+  <div class="form-container">
+    <div class="edit-card">
+      <!-- Header -->
+      <div class="edit-header">
+        <div class="icon-circle">
+          <!-- icône simple -->
+          ✏️
+        </div>
+        <h2 class="edit-title">Update Pack</h2>
+        <p class="edit-subtitle">Modify the pack information</p>
+      </div>
+
+      <form [formGroup]="packForm" (ngSubmit)="updatePack()">
+        <!-- NAME -->
+        <div class="form-group">
+          <label>Pack Name</label>
+          <input
+            type="text"
+            formControlName="name"
+            class="input-field"
+          />
+
+          @if (packForm.controls.name.invalid && packForm.controls.name.touched) {
+            <small style="color:red">Name is required</small>
+          }
+        </div>
+
+        <!-- PRICE -->
+        <div class="form-group">
+          <label>Price</label>
+          <input
+            type="number"
+            formControlName="price"
+            min="1"
+            class="input-field"
+          />
+
+          @if (packForm.controls.price.invalid && packForm.controls.price.touched) {
+            <small style="color:red">Price must be greater than 0</small>
+          }
+        </div>
+
+        <!-- MONTH PRICE -->
+        <div class="form-group">
+          <label>Monthly Price</label>
+          <input
+            type="number"
+            formControlName="monthPrice"
+            min="1"
+            class="input-field"
+          />
+
+          @if (
+            packForm.controls.monthPrice.invalid &&
+            packForm.controls.monthPrice.touched
+          ) {
+            <small style="color:red">
+              Monthly price must be greater than 0
+            </small>
+          }
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="form-group">
+          <label>Description</label>
+          <textarea
+            formControlName="description"
+            rows="3"
+            class="input-field"
+          ></textarea>
+
+          @if (
+            packForm.controls.description.invalid &&
+            packForm.controls.description.touched
+          ) {
+            <small style="color:red">Description is required</small>
+          }
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="button-stack">
+          <button
+            type="submit"
+            class="btn-update"
+            [disabled]="packForm.invalid"
+          >
+            Save Changes
+          </button>
+
+          <button
+            type="button"
+            class="btn-cancel"
+            (click)="goToPacks()"
+          >
+            Go Back
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

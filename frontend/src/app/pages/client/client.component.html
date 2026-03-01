@@ -1,0 +1,110 @@
+<app-navbar></app-navbar>
+@if (open) {
+  <div class="users-management">
+
+    <!-- Header -->
+    <div class="users-header">
+      <div class="header-container">
+        <div>
+          <h1 class="main-title">Manage Clients</h1>
+          <p class="subtitle">View, edit, and manage all clients</p>
+        </div>
+
+        <button
+          type="button"
+          [routerLink]="['/addClient']"
+          class="add-user-btn"
+        >
+          <svg fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 5v14m7-7H5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Add Client
+        </button>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="users-content">
+      <div class="card">
+        <div class="card-toolbar">
+          <h2 class="card-title">Clients List</h2>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Pack</th>
+                <th>Tax ID</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Manager</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (client of clients; track $index) {
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <div class="mini-avatar">{{ client.name[0] }}</div>
+                      <div class="user-info">
+                        <span class="name">{{ client.name }}</span>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>{{ client.pack?.name || '-' }}</td>
+                  <td>{{ client.taxId }}</td>
+                  <td>{{ client.phoneNumber }}</td>
+                  <td class="email-text">{{ client.emailadress }}</td>
+                  <td>{{ client.adress }}</td>
+                  <td>{{ client.manager }}</td>
+
+                  <td class="action-group text-right">
+                    <button
+                      type="button"
+                      [routerLink]="['/editClient', client.id]"
+                      class="btn-mini edit"
+                      title="Edit"
+                    >
+                      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M12 20h9" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19H4v-3L16.5 3.5z"/>
+                      </svg>
+                    </button>
+
+                    <button
+                      type="button"
+                      (click)="delete(client.id)"
+                      class="btn-mini delete"
+                      title="Delete"
+                    >
+                      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="8" style="text-align:center; padding:15px; color:#64748b;">
+                    No clients found.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+} @else {
+  <div class="loading-state" style="padding:20px; font-style:italic; color:#666;">
+    <p>Loading clients...</p>
+  </div>
+}

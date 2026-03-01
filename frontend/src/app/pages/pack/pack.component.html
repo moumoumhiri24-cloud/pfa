@@ -1,0 +1,105 @@
+<app-navbar></app-navbar>
+@if (open) {
+  <div class="users-management">
+
+    <!-- Header -->
+    <div class="users-header">
+      <div class="header-container">
+        <div>
+          <h1 class="main-title">Manage Packs</h1>
+          <p class="subtitle">View, edit, and manage all packs</p>
+        </div>
+
+        <button
+          type="button"
+          [routerLink]="['/add']"
+          class="add-user-btn"
+        >
+          <svg fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 5v14m7-7H5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Add Pack
+        </button>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="users-content">
+
+      <div class="card">
+        <div class="card-toolbar">
+          <h2 class="card-title">All Packs</h2>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="compact-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Monthly Price</th>
+                <th>Description</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (pack of packs; track $index) {
+                <tr>
+                  <td>
+                    <div class="user-cell">
+                      <div class="mini-avatar">{{ pack.name[0] }}</div>
+                      <div class="user-info">
+                        <span class="name">{{ pack.name }}</span>
+                        <span class="id">ID: {{ pack.id }}</span>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>{{ pack.price }} $</td>
+                  <td>{{ pack.monthPrice }} $ / month</td>
+                  <td class="email-text">{{ pack.description }}</td>
+
+                  <td class="action-group text-right">
+                    <button
+                      type="button"
+                      [routerLink]="['/edit', pack.id]"
+                      class="btn-mini edit"
+                      title="Edit"
+                    >
+                      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M12 20h9" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19H4v-3L16.5 3.5z"/>
+                      </svg>
+                    </button>
+
+                    <button
+                      type="button"
+                      (click)="delete(pack.id)"
+                      class="btn-mini delete"
+                      title="Delete"
+                    >
+                      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" style="text-align:center; padding: 15px; color:#64748b;">
+                    No packs found.
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+} @else {
+  <p style="padding: 20px; font-style: italic; color: #666;">Loading packs...</p>
+}

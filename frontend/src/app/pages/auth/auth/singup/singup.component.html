@@ -1,0 +1,129 @@
+<div *ngIf="errorMsg" class="alert alert-danger" role="alert">
+  {{ errorMsg }}
+</div>
+
+<form *ngIf="open" [formGroup]="authForm" (ngSubmit)="onSubmit()">
+  <div class="nvcompt-box">
+    <h3><p>Nouveau compte</p></h3>
+
+    <p>
+      <label for="fn">Prénom:</label>
+      <input
+        type="text"
+        id="fn"
+        formControlName="prenom"
+        placeholder="Prénom*"
+      />
+      <span
+        *ngIf="
+          authForm.get('prenom')?.invalid && authForm.get('prenom')?.touched
+        "
+        class="text-danger"
+      >
+        Le prénom est requis.
+      </span>
+    </p>
+
+    <p>
+      <label for="ln">name:</label>
+      <input type="text" id="ln" formControlName="name" placeholder="name*" />
+      <span
+        *ngIf="authForm.get('name')?.invalid && authForm.get('name')?.touched"
+        class="text-danger"
+      >
+        Le nom est requis.
+      </span>
+    </p>
+
+    <!-- Champ Email -->
+    <p>
+      <label for="@">E-mail:</label>
+      <input
+        type="email"
+        id="@"
+        formControlName="email"
+        placeholder="E-mail*"
+        class="email"
+      />
+      <span
+        *ngIf="authForm.get('email')?.invalid && authForm.get('email')?.touched"
+      >
+        Veuillez entrer un email valide.
+      </span>
+    </p>
+
+    <!-- Champ Mot de passe -->
+    <p>
+      <label for="m">Mot de passe:</label>
+      <input
+        type="password"
+        id="m"
+        formControlName="password"
+        placeholder="Mot de passe*"
+      />
+      <span
+        *ngIf="
+          authForm.get('password')?.invalid && authForm.get('password')?.touched
+        "
+      >
+        Le mot de passe doit contenir au moins 6 caractères.
+      </span>
+    </p>
+
+    <!-- Confirmation du mot de passe -->
+    <p>
+      <label for="cm">Confirmer le mot de passe:</label>
+      <input
+        type="password"
+        id="cm"
+        formControlName="confirmPassword"
+        placeholder="Confirmer le mot de passe*"
+      />
+      <span
+        *ngIf="
+          authForm.hasError('mismatch') &&
+          authForm.get('confirmPassword')?.touched
+        "
+      >
+        Les mots de passe ne correspondent pas.
+      </span>
+    </p>
+
+    <!-- Role -->
+    <p>
+      <label for="g">Role:</label>
+      <select id="g" formControlName="role">
+        <option value="" disabled selected>Sélectionnez role</option>
+        <option value="USER">Admin</option>
+        <option value="ADMIN">Super Admin</option>
+      </select>
+
+      <span
+        *ngIf="authForm.get('role')?.invalid && authForm.get('role')?.touched"
+      >
+        Role est requis.
+      </span>
+    </p>
+
+    <!-- Bouton de soumission -->
+    <p>
+      <button type="submit" [disabled]="authForm.invalid">
+        Créer un compte
+      </button>
+    </p>
+
+    <!-- Messages d'erreur ou de succès -->
+    <div *ngIf="show" class="success-message">
+      {{ message }}
+    </div>
+    <div *ngIf="showError" class="error-message">
+      {{ message }}
+    </div>
+  </div>
+</form>
+
+<div *ngIf="!open" class="div-spinner">
+  <div class="spinner-border" role="status">
+    <span class="sr-only">Loading...</span>
+  </div>
+</div>

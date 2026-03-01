@@ -1,0 +1,95 @@
+form {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #beb49562; 
+    border: 1px solid #dac4c4;
+    border-radius: 15px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 2px 5px rgba(74, 5, 5, 0.1);
+}
+
+:root{
+    --primary-color:#c6c3c3;
+    --second-color:#ffffff;
+    --black-color:#000000;
+}
+body{
+    background-color: #beb49562;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+}
+.warper{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: transparent;
+}
+.email{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.input-box{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 20px 0;
+}
+form h3, form h4 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+form p {
+    margin-bottom: 15px;
+}
+
+form label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    color: #555;
+}
+form input[type="text"], 
+form input[type="date"],
+form input[type="password"],
+
+form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button{
+    width: 100%;
+    height: 50px;
+    color:white;
+    background-color: #690b0b;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+form button:hover {
+    background:#81704cb2 ; }
+
+form select {
+    background-color: white;
+    color: #555;
+    font-size: 14px;
+}
+
+
+
+

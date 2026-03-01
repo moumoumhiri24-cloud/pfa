@@ -1,0 +1,137 @@
+<div class="form-overlay">
+  <div class="form-card">
+    <!-- Header -->
+    <div class="form-header">
+      <h2 class="form-title">Add Client</h2>
+      <p class="form-subtitle">
+        Fill the information below to create a new client
+      </p>
+    </div>
+
+    <form (ngSubmit)="addClient()" #f="ngForm">
+      <!-- NAME -->
+      <div class="field-group">
+        <label>Name</label>
+        <div class="input-wrapper">
+          <input
+            type="text"
+            [(ngModel)]="client.name"
+            name="name"
+            required
+            class="compact-input"
+          />
+        </div>
+      </div>
+
+      <!-- PACK -->
+      <div class="field-group">
+        <label>Pack</label>
+        <select
+          [(ngModel)]="client.packId"
+          name="packId"
+          required
+          class="compact-input"
+          style="padding-left: 0.75rem"
+        >
+          <option value="" disabled selected>Select a pack</option>
+
+          @for (p of packs; track p.id) {
+            <option [value]="p.id">{{ p.name }}</option>
+          } @empty {
+            <option disabled>No packs available</option>
+          }
+        </select>
+      </div>
+
+      <!-- TAX ID -->
+      <div class="field-group">
+        <label>Tax ID</label>
+        <div class="input-wrapper">
+          <input
+            type="text"
+            [(ngModel)]="client.taxId"
+            name="taxId"
+            required
+            class="compact-input"
+          />
+        </div>
+      </div>
+
+      <!-- PHONE -->
+      <div class="field-group">
+        <label>Phone Number</label>
+        <div class="input-wrapper">
+          <input
+            type="text"
+            [(ngModel)]="client.phoneNumber"
+            name="phoneNumber"
+            required
+            class="compact-input"
+          />
+        </div>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="field-group">
+        <label>Email Address</label>
+        <div class="input-wrapper">
+          <input
+            type="email"
+            [(ngModel)]="client.emailadress"
+            name="emailadress"
+            required
+            class="compact-input"
+          />
+        </div>
+      </div>
+
+      <!-- ADDRESS -->
+      <div class="field-group">
+        <label>Address</label>
+        <div class="input-wrapper">
+          <input
+            type="text"
+            [(ngModel)]="client.adress"
+            name="adress"
+            required
+            class="compact-input"
+          />
+        </div>
+      </div>
+
+      <!-- MANAGER -->
+      <div class="field-group">
+        <label>Manager</label>
+        <div class="input-wrapper">
+          <input
+            type="text"
+            [(ngModel)]="client.manager"
+            name="manager"
+            required
+            class="compact-input"
+          />
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="form-actions">
+        <button
+          type="button"
+          class="btn-secondary"
+          routerLink="/client"
+          (click)="cancel()"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="f.invalid"
+        >
+          Add Client
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
